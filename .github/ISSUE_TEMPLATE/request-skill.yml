@@ -1,0 +1,63 @@
+name: Request a skill
+description: Suggest a skill that should exist. The maintainer decides whether it fits and writes it.
+title: "[Request] "
+labels: ["skill-request"]
+body:
+  - type: dropdown
+    id: domain
+    attributes:
+      label: Domain
+      options:
+        - FishNet
+        - Unity engine (physics, builds, performance) as it affects multiplayer
+        - Another networking stack (name it below)
+    validations:
+      required: true
+
+  - type: input
+    id: working_title
+    attributes:
+      label: Working title
+      placeholder: fishnet-lag-compensation
+    validations:
+      required: true
+
+  - type: textarea
+    id: problem
+    attributes:
+      label: What goes wrong today
+      description: What does the agent get wrong, or what do you keep explaining? A real case beats a general wish.
+    validations:
+      required: true
+
+  - type: textarea
+    id: triggers
+    attributes:
+      label: When should the skill load
+      description: Phrases, FishNet or Unity types and members, symptoms.
+      placeholder: |
+        - "hit registration feels late", "shooter favours the target"
+        - RollbackManager, PreciseTick, ColliderRollback
+
+  - type: textarea
+    id: docs
+    attributes:
+      label: Documentation and source you relied on (optional)
+
+  - type: dropdown
+    id: physics
+    attributes:
+      label: Physics
+      options:
+        - Not physics related
+        - 2D and 3D
+        - 2D only
+        - 3D only
+
+  - type: checkboxes
+    id: ack
+    attributes:
+      label: Acknowledgements
+      options:
+        - label: No existing skill covers this.
+          required: true

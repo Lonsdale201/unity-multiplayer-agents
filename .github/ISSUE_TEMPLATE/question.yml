@@ -1,0 +1,37 @@
+name: Question
+description: How to use a skill, the format, or whether a pattern fits your game.
+title: "[Question] "
+labels: ["question"]
+body:
+  - type: dropdown
+    id: topic
+    attributes:
+      label: Topic
+      options:
+        - Installing or using a skill in an agent runtime
+        - Skill format and frontmatter
+        - Does this pattern fit my game
+        - Other
+    validations:
+      required: true
+
+  - type: input
+    id: skill_name
+    attributes:
+      label: Skill (optional)
+      placeholder: fishnet-architecture
+
+  - type: textarea
+    id: question
+    attributes:
+      label: Question
+      description: What you tried, what you expected, what happened.
+    validations:
+      required: true
+
+  - type: textarea
+    id: context
+    attributes:
+      label: Context (optional)
+      placeholder: |
+        Agent runtime and version; FishNet, Unity and transport versions; genre, player count, tick rate, host model.

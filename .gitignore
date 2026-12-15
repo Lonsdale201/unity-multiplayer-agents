@@ -1,0 +1,20 @@
+# Agent local state
+.claude/
+.cursor/
+.aider*
+.continuerc
+
+# Working notes that never ship
+.brief/
+*.local.md
+
+# OS
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Editors
+.idea/
+.vscode/
+*.swp
+*~

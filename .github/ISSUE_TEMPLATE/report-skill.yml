@@ -1,0 +1,63 @@
+name: Report a skill problem
+description: An existing skill is wrong, outdated, triggers in the wrong cases, or no longer applies.
+title: "[Report] "
+labels: ["skill-report"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Use this form for a problem with a skill that exists. For a missing skill, use **Request a skill**.
+
+  - type: input
+    id: skill_name
+    attributes:
+      label: Skill name
+      description: The `name` from the SKILL.md frontmatter (also the folder name).
+      placeholder: fishnet-client-prediction
+    validations:
+      required: true
+
+  - type: dropdown
+    id: problem_type
+    attributes:
+      label: Problem type
+      options:
+        - Wrong advice, or a code sample that does not compile or behave as stated
+        - Outdated - FishNet or Unity changed in a newer version
+        - Triggers for the wrong requests
+        - Does not trigger when it should
+        - 2D/3D applicability is marked wrong
+        - Broken link or cross-reference
+        - Other (explain below)
+    validations:
+      required: true
+
+  - type: input
+    id: versions
+    attributes:
+      label: FishNet / Unity / transport versions
+      placeholder: "FishNet 4.7.5, Unity 6000.6, Tugboat"
+    validations:
+      required: true
+
+  - type: textarea
+    id: details
+    attributes:
+      label: What is wrong, and what should it say
+      description: Quote the lines that are wrong. If you know the correct behaviour, cite the FishNet source file or documentation page.
+    validations:
+      required: true
+
+  - type: textarea
+    id: evidence
+    attributes:
+      label: Evidence (optional)
+      description: A minimal repro, a log excerpt, a measurement, or an upstream commit.
+
+  - type: checkboxes
+    id: ack
+    attributes:
+      label: Acknowledgements
+      options:
+        - label: I checked the skill on the current `main` branch.
+          required: true

@@ -1,0 +1,11 @@
+# Normalize all text files to LF on commit; check out as LF on every OS.
+* text=auto eol=lf
+
+*.md      text eol=lf
+*.yml     text eol=lf
+*.yaml    text eol=lf
+*.cs      text eol=lf
+*.json    text eol=lf
+LICENSE   text eol=lf
+.gitattributes text eol=lf
+.gitignore text eol=lf
